@@ -7,6 +7,8 @@ use bevy::{
 #[derive(Component)]
 struct Spaceship;
 
+// represents the falling asteroids
+
 // defines the velocity of the asteroids
 // #[derive(Component)]
 // struct Velocity(Vec2);
@@ -35,6 +37,9 @@ fn setup(mut commands: Commands, asset_server: Res<AssetServer>) {
         // splat just gets multiplied to the xyz values like x * splat
         Transform::from_xyz(0.0, -250.0, 0.0).with_scale(Vec3::splat(2.0)),
     )); // omg! look at these brackets
+
+    // spawns a single asteroid
+    commands.spawn((Sprite))
 }
 
 fn move_spaceship(
@@ -43,26 +48,20 @@ fn move_spaceship(
     time: Res<Time>,
 ) {
     const SPACESHIP_SPEED: f32 = 400.0;
-
     let mut direction = Vec2::ZERO;
-
     if keyboard_input.pressed(KeyCode::ArrowLeft) || keyboard_input.pressed(KeyCode::KeyA) {
         direction.x -= 1.0;
     }
-
     if keyboard_input.pressed(KeyCode::ArrowRight) || keyboard_input.pressed(KeyCode::KeyD) {
         direction.x += 1.0;
     }
-
     if keyboard_input.pressed(KeyCode::ArrowUp) || keyboard_input.pressed(KeyCode::KeyW) {
         direction.y += 1.0;
     }
-
     if keyboard_input.pressed(KeyCode::ArrowDown) || keyboard_input.pressed(KeyCode::KeyS) {
         direction.y -= 1.0;
     }
-
-    // This Line Does the Vector Normalization so the Speed even with Diagonal Velocity is same In all Directions
+    // Does the vector normalization so the speed even with diagonal velocity is same in all directions
     if direction != Vec2::ZERO {
         direction = direction.normalize();
     }
@@ -70,8 +69,7 @@ fn move_spaceship(
     spaceship.translation += direction.extend(0.0) * SPACESHIP_SPEED * time.delta_secs();
 }
 
-// exits the application if escape key is pressed as i am too lazy to touch my mouse... one of the
-// reasons i use lazyvim
+// exits the application if escape key
 fn exit_on_esc(keyboard_input: Res<ButtonInput<Key>>, mut app_exit_events: MessageWriter<AppExit>) {
     if keyboard_input.just_pressed(Key::Escape) {
         app_exit_events.write(AppExit::Success);
@@ -79,7 +77,7 @@ fn exit_on_esc(keyboard_input: Res<ButtonInput<Key>>, mut app_exit_events: Messa
 }
 
 fn main() {
-    // if you need to read this... you are lazier than me as you can't read the above comments
+    // if you need to read this, you are lazier than me as you can't read the above comments
     App::new()
         .add_plugins(DefaultPlugins.set(WindowPlugin {
             primary_window: Some(Window {
