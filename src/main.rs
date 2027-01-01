@@ -1,3 +1,4 @@
+use avian2d::prelude::*;
 use bevy::{
     input::keyboard::Key,
     prelude::*,
@@ -55,6 +56,7 @@ fn move_spaceship(
     time: Res<Time>,
     window: Single<&Window, With<PrimaryWindow>>,
 ) {
+    // Give the Spaceship a Collision Element"
     const SPACESHIP_SPEED: f32 = 400.0;
 
     let mut direction = Vec2::ZERO;
@@ -89,7 +91,16 @@ fn move_spaceship(
     spaceship.translation.y = spaceship.translation.y.clamp(-half_size.y, half_size.y);
 }
 
-// exits the application if escape key
+fn spawn_asteroids() {
+    todo!(
+        "0. Give the Asteroids a Collision Box
+         1. Make the Asteroids come towards the Spaceship by reducing the Y Axis.
+         2. Make the Asteroid despawn when it touches the Border of the Screen.
+         3. Make the Asteroids summon randomly in an X Level"
+    );
+}
+
+// Exits the application if escape key is pressed
 fn exit_on_esc(keyboard_input: Res<ButtonInput<Key>>, mut app_exit_events: MessageWriter<AppExit>) {
     if keyboard_input.just_pressed(Key::Escape) {
         app_exit_events.write(AppExit::Success);
